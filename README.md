@@ -1,4 +1,4 @@
-# 🤟 SignLens — AI Sign Language Detection System
+# 🤟 Sign Language to Text and Speech Conversion System
 
 > Real-time sign language recognition using deep learning, computer vision, and text-to-speech — built with Keras, OpenCV, MediaPipe, and Flask.
 

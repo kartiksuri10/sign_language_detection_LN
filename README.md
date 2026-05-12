@@ -200,12 +200,6 @@ python final_gui.py
 
 ---
 
-## 👥 Contributors
-
-- **Kartik Suri** — Development & Training
-
----
-
 ## 📄 License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.

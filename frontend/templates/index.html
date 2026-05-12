@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered Sign Language Detection System - Real-time hand gesture recognition using deep learning">
+    <title>SignLens — AI Sign Language Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Background grain overlay -->
+    <div class="bg-grain"></div>
+
+    <!-- Main Card -->
+    <main class="main-card" id="main-card">
+
+        <!-- Title -->
+        <div class="title-section">
+            <h1 class="app-title" id="app-header">AI Sign Language System</h1>
+            <p class="app-subtitle">Real-time webcam translation to text and speech</p>
+        </div>
+
+        <!-- Content: video + controls side by side -->
+        <div class="content-row">
+
+            <!-- Left: Video Feed -->
+            <section class="video-section" id="video-section">
+                <div class="video-container">
+                    <img src="/video_feed" alt="Live webcam feed with hand detection" id="video-feed" class="video-feed">
+                    <!-- Prediction badge overlay at bottom -->
+                    <div class="prediction-badge" id="prediction-card">
+                        <span class="prediction-letter" id="prediction-letter">—</span>
+                        <span class="prediction-conf" id="confidence-value">(0%)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right: Text + Buttons -->
+            <section class="controls-section" id="controls-section">
+
+                <!-- Text Output -->
+                <div class="text-display" id="text-display">
+                    <span class="text-content" id="text-content"></span>
+                    <span class="text-cursor"></span>
+                    <span class="text-placeholder" id="text-placeholder">Recognized text will appear here...</span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="actions-grid" id="actions-grid">
+                    <button class="action-btn primary-btn" id="btn-add" title="Add detected letter (Space)">
+                        + Add Letter (Space)
+                    </button>
+                    <button class="action-btn secondary-btn" id="btn-backspace" title="Delete last character (Backspace)">
+                        ← Backspace
+                    </button>
+                    <button class="action-btn danger-btn" id="btn-clear" title="Clear all text (C)">
+                        × Clear (C)
+                    </button>
+                    <button class="action-btn speak-btn" id="btn-speak" title="Read text aloud">
+                        🔊 Speak
+                    </button>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- Hidden elements needed by JS (btn-space, char-count, etc.) -->
+    <button id="btn-space" style="display:none;"></button>
+    <span id="char-count" style="display:none;">0</span>
+    <!-- These hidden elements keep JS references from breaking -->
+    <div id="prediction-pulse" style="display:none;"></div>
+    <div id="confidence-bar" style="display:none;"></div>
+    <div id="status-dot" style="display:none;"></div>
+    <span id="status-text" style="display:none;">Connecting...</span>
+    <div id="keyboard-hint" style="display:none;"></div>
+
+    <!-- Letter toast (created dynamically by JS) -->
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
